@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gestão | Cadastro de Itens</title>
+  <meta name="description" content="Interface de cadastro e visualização de itens de um sistema de gestão.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="cabecalho">
+    <h1>Sistema de Gestão</h1>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="#cadastro">Cadastro</a></li>
+        <li><a href="#listagem">Itens Cadastrados</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+
+    <section id="cadastro" aria-labelledby="titulo-cadastro">
+      <h2 id="titulo-cadastro">Cadastro de Item</h2>
+
+      <form action="#" method="post" novalidate id="form-cadastro">
+        <fieldset>
+          <legend>Dados do item</legend>
+
+          <div class="campo">
+            <label for="nome">Nome do item</label>
+            <input type="text" id="nome" name="nome" required minlength="3">
+            <small class="mensagem-erro" id="erro-nome" aria-live="polite"></small>
+          </div>
+
+          <div class="campo">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria">
+              <option value="material">Material</option>
+              <option value="equipamento">Equipamento</option>
+              <option value="servico">Serviço</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="quantidade">Quantidade</label>
+            <input type="number" id="quantidade" name="quantidade" min="0" required>
+            <small class="mensagem-erro" id="erro-quantidade" aria-live="polite"></small>
+          </div>
+
+          <div class="campo">
+            <label for="data-entrada">Data de entrada</label>
+            <input type="date" id="data-entrada" name="data-entrada" required>
+            <small class="mensagem-erro" id="erro-data-entrada" aria-live="polite"></small>
+          </div>
+
+          <div class="campo campo-largo">
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="3"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Endereço do fornecedor</legend>
+
+          <div class="campo">
+            <label for="cep">CEP</label>
+            <div class="campo-com-botao">
+              <input type="text" id="cep" name="cep" placeholder="00000-000" inputmode="numeric" maxlength="9">
+              <button type="button" id="btn-buscar-cep">Buscar</button>
+            </div>
+            <small class="mensagem-erro" id="erro-cep" aria-live="polite"></small>
+            <small class="mensagem-status" id="status-cep" aria-live="polite"></small>
+          </div>
+
+          <div class="campo campo-largo">
+            <label for="logradouro">Rua / Logradouro</label>
+            <input type="text" id="logradouro" name="logradouro" readonly>
+          </div>
+
+          <div class="campo">
+            <label for="bairro">Bairro</label>
+            <input type="text" id="bairro" name="bairro" readonly>
+          </div>
+
+          <div class="campo">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade" readonly>
+          </div>
+
+          <div class="campo">
+            <label for="uf">UF</label>
+            <input type="text" id="uf" name="uf" readonly>
+          </div>
+        </fieldset>
+
+        <button type="submit">Cadastrar item</button>
+      </form>
+    </section>
+
+    <section id="listagem" aria-labelledby="titulo-listagem">
+      <h2 id="titulo-listagem">Itens Cadastrados</h2>
+
+      <div class="tabela-wrapper">
+        <table>
+          <caption>Lista de itens atualmente cadastrados no sistema</caption>
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Quantidade</th>
+              <th scope="col">Data de entrada</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-itens">
+            <tr>
+              <td>Cadeira de escritório</td>
+              <td>Equipamento</td>
+              <td>12</td>
+              <td>05/08/2026</td>
+              <td><button type="button" class="btn-remover">Remover</button></td>
+            </tr>
+            <tr>
+              <td>Papel A4</td>
+              <td>Material</td>
+              <td>300</td>
+              <td>02/08/2026</td>
+              <td><button type="button" class="btn-remover">Remover</button></td>
+            </tr>
+            <tr>
+              <td>Manutenção de rede</td>
+              <td>Serviço</td>
+              <td>1</td>
+              <td>28/07/2026</td>
+              <td><button type="button" class="btn-remover">Remover</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside aria-labelledby="titulo-resumo">
+        <h3 id="titulo-resumo">Resumo</h3>
+        <p>Total de itens cadastrados: <strong id="total-itens">3</strong></p>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 Sistema de Gestão — Projeto acadêmico</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

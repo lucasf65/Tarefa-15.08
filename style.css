@@ -1,0 +1,274 @@
+:root {
+  --cor-primaria: #1f3a5f;
+  --cor-secundaria: #4a7fa5;
+  --cor-fundo: #f4f6f8;
+  --cor-texto: #202020;
+  --cor-borda: #d0d5da;
+  --espaco: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.5;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  background-color: var(--cor-primaria);
+  color: #fff;
+  padding: var(--espaco);
+}
+
+.cabecalho h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.cabecalho nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.cabecalho nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cabecalho nav a:hover,
+.cabecalho nav a:focus {
+  text-decoration: underline;
+}
+
+/* ---------- Conteúdo principal ---------- */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--espaco);
+}
+
+section {
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  padding: var(--espaco);
+  margin-bottom: var(--espaco);
+}
+
+h2 {
+  color: var(--cor-primaria);
+  margin-top: 0;
+}
+
+/* ---------- Formulário ---------- */
+fieldset {
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+  padding: var(--espaco);
+}
+
+.campo {
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 0.5rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: 1px;
+}
+
+.campo input[readonly] {
+  background-color: #eef1f4;
+}
+
+.campo-com-botao {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.campo-com-botao input {
+  flex: 1;
+}
+
+.campo-com-botao button {
+  padding: 0 1rem;
+  border: 1px solid var(--cor-secundaria);
+  border-radius: 4px;
+  background-color: #fff;
+  color: var(--cor-secundaria);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.campo-com-botao button:hover,
+.campo-com-botao button:focus {
+  background-color: var(--cor-secundaria);
+  color: #fff;
+}
+
+.campo-com-botao button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.campo-invalido {
+  border-color: #c0392b !important;
+}
+
+.mensagem-erro {
+  color: #c0392b;
+  font-size: 0.85rem;
+  min-height: 1.1rem;
+}
+
+.mensagem-status {
+  color: #1f7a3d;
+  font-size: 0.85rem;
+  display: block;
+}
+
+.btn-remover {
+  background-color: #fff;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-remover:hover,
+.btn-remover:focus {
+  background-color: #c0392b;
+  color: #fff;
+}
+
+button[type="submit"] {
+  margin-top: var(--espaco);
+  background-color: var(--cor-secundaria);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+  background-color: var(--cor-primaria);
+}
+
+/* ---------- Tabela ---------- */
+.tabela-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+th {
+  background-color: var(--cor-primaria);
+  color: #fff;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f0f3f6;
+}
+
+aside {
+  margin-top: var(--espaco);
+  padding: var(--espaco);
+  background-color: #eef3f8;
+  border-left: 4px solid var(--cor-secundaria);
+  border-radius: 4px;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  text-align: center;
+  padding: var(--espaco);
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsividade ---------- */
+@media (min-width: 600px) {
+  .campo-largo {
+    grid-column: span 2;
+  }
+
+  fieldset {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .cabecalho nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  th, td {
+    padding: 0.4rem;
+    font-size: 0.9rem;
+  }
+}
